@@ -168,6 +168,31 @@ dialog.external-notice::backdrop{background:rgba(0,0,0,.55)}
 .navlinks a{min-height:40px;display:inline-flex;align-items:center}
 @media(max-width:800px){.video-panel{grid-template-columns:1fr}.navlinks{gap:8px 12px}.hero-inner{min-height:440px}}
 
+
+/* Homepage refresh: lightweight motion, accessible contrast, existing program content retained */
+.hero{background:#e9f8fa!important;color:var(--navy)!important;isolation:isolate;min-height:560px}
+.hero::before{content:"";position:absolute;inset:0 0 0 42%;z-index:-2;background:url('assets/pools.jpg') center/cover no-repeat;animation:poolPan 22s ease-in-out infinite alternate;transform-origin:right center}
+.hero::after{display:block;inset:0;width:auto;height:auto;border-radius:0;z-index:-1;background:linear-gradient(90deg,#f4fcfd 0%,#e9f8fa 37%,rgba(233,248,250,.96) 44%,rgba(233,248,250,0) 72%)}
+.hero-inner{min-height:560px;grid-template-columns:1fr;padding:80px 24px}
+.hero-inner>div{max-width:540px}
+.hero h1,.hero .hero-copy,.hero .eyebrow{color:#123b50!important;text-shadow:none}
+.hero .eyebrow{opacity:1}
+.hero .btns .btn,.hero .btns .btn:last-child{background:#125b70!important;color:white!important;border:2px solid #125b70!important}
+.hero .btns .btn-secondary{background:white!important;color:#125b70!important;border:2px solid #125b70!important}
+.hero .btns .btn:hover{transform:translateY(-2px);text-decoration:none}
+.hero .btns .btn{transition:transform .2s,box-shadow .2s}
+.statbar{background:#f5fcfd}.stat strong{color:#126d7c}
+.light{background:#f1fafb}.card,.benefit,.step{transition:transform .25s,box-shadow .25s}.card:hover,.benefit:hover,.step:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(15,54,80,.12)}
+.photo-feature img{animation:poolPan 22s ease-in-out infinite alternate}
+.video-panel{background:#eaf8fa}.video-pending{background:linear-gradient(135deg,#176578,#123b50)}
+.motion-toggle{position:absolute;bottom:14px;right:16px;z-index:3;background:white;color:#123b50;border:1px solid #b7d6de;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+@keyframes poolPan{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes enterSoft{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero-inner>div{animation:enterSoft .8s ease-out both}
+.motion-off *, .motion-off *::before,.motion-off *::after{animation:none!important;transition:none!important}
+@media(max-width:800px){.hero::before{inset:0 0 auto;height:260px;transform-origin:center}.hero::after{background:linear-gradient(180deg,transparent 0,transparent 170px,#e9f8fa 260px)}.hero-inner{padding:280px 24px 65px;min-height:0}.hero-inner>div{max-width:none}.hero h1{font-size:36px}.hero .hero-copy{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
 </style>
 <link rel="canonical" href="https://pheep.us/"><meta property="og:title" content="PHEEP | Pool Heating Energy Efficiency Program"><meta property="og:description" content="Pool heating controls, monitoring, reports and alerts. Funded by SoCalGas and administered by CEGY."><meta property="og:type" content="website"></head>
 <body>
@@ -195,16 +220,17 @@ dialog.external-notice::backdrop{background:rgba(0,0,0,.55)}
     <div class="hero-inner">
       <div>
         <div class="eyebrow">Funded by SoCalGas • Administered by CEGY</div>
-        <h1>Smarter pool heating with less wasted energy.</h1>
+        <h1>Beautiful pools. Smarter heating.</h1>
         <p class="hero-copy">PHEEP provides qualifying commercial and institutional pools with intelligent monitoring, predictive heating control, operating reports, and alerts designed to improve efficiency without sacrificing required pool temperatures.</p>
         <div class="btns">
           <a class="btn btn-primary" href="#contact">Request a No-Cost Site Review</a>
-          <a class="btn btn-secondary" href="#how">How PHEEP Works</a>
+          <a class="btn btn-secondary" href="#video">Watch Our Video</a>
           <a class="btn btn-primary" href="#pool-calculator" style="background:var(--navy);color:white;border-radius:8px;padding:12px 18px">Pool Savings Calculator</a>
         </div>
       </div>
       
     </div>
+    <button type="button" class="motion-toggle" id="motionToggle" aria-pressed="false">Pause motion</button>
   </section>
 
   <div class="statbar">
@@ -408,6 +434,9 @@ confirm.addEventListener('click',()=>{
   if(link)window.open(link,'_blank','noopener,noreferrer');
 });
 })();
+</script>
+<script>
+(function(){const b=document.getElementById('motionToggle');if(!b)return;let paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function sync(){document.body.classList.toggle('motion-off',paused);b.textContent=paused?'Resume motion':'Pause motion';b.setAttribute('aria-pressed',String(paused));}b.addEventListener('click',()=>{paused=!paused;sync()});sync();})();
 </script>
 </body>
 </html>
