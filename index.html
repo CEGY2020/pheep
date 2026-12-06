@@ -194,7 +194,16 @@ dialog.external-notice::backdrop{background:rgba(0,0,0,.55)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 </style>
-<link rel="canonical" href="https://pheep.us/"><meta property="og:title" content="PHEEP | Pool Heating Energy Efficiency Program"><meta property="og:description" content="Pool heating controls, monitoring, reports and alerts. Funded by SoCalGas and administered by CEGY."><meta property="og:type" content="website"></head>
+<link rel="canonical" href="https://pheep.us/"><meta property="og:title" content="PHEEP | Pool Heating Energy Efficiency Program"><meta property="og:description" content="Pool heating controls, monitoring, reports and alerts. Funded by SoCalGas and administered by CEGY."><meta property="og:type" content="website"><style>
+#audiences{padding:48px 24px;background:#eef8fa;scroll-margin-top:120px}
+#audiences .audience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#audiences .audience-card{display:flex;flex-direction:column;align-items:flex-start;border-top:4px solid #1e9ea6}
+#audiences .audience-card p{margin-bottom:18px}
+#audiences .audience-card a{margin-top:auto;background:#0f3650;color:white;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+#audiences a:focus-visible{outline:3px solid #1f6f98;outline-offset:4px}
+@media(max-width:760px){#audiences .audience-grid{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
 <header>
@@ -204,6 +213,7 @@ dialog.external-notice::backdrop{background:rgba(0,0,0,.55)}
       <div class="brandtext"><strong>Pool Heating Energy Efficiency Program</strong><span>Funded by California utility customers</span></div>
     </a>
     <nav class="navlinks">
+      <a href="#audiences">Who We Serve</a>
       <a href="#about">Program</a>
       <a href="#benefits">Potential Benefits</a>
       <a href="#how">How It Works</a>
@@ -240,6 +250,18 @@ dialog.external-notice::backdrop{background:rgba(0,0,0,.55)}
       <div class="stat"><strong>No cost</strong><span>for qualifying direct-install sites</span></div>
     </div>
   </div>
+
+  <section id="audiences" aria-labelledby="audiences-title">
+    <div class="wrap">
+      <div class="section-title"><h2 id="audiences-title">How can PHEEP help you?</h2><p>Explore the program based on your role.</p></div>
+      <div class="audience-grid">
+        <article class="card audience-card"><h3>Commercial Pool Owners &amp; Operators</h3><p>Learn about potential heating energy savings, site reviews and eligibility for hotels, country clubs, HOAs, multifamily communities and other qualifying facilities.</p><a href="#qualify">Explore eligibility</a></article>
+        <article class="card audience-card"><h3>Pool Service Companies</h3><p>Learn how to refer potential sites, coordinate with CEGY and use operating information to support pool service and maintenance.</p><a href="#service">Explore pool service participation</a></article>
+        <article class="card audience-card"><h3>Commercial Contractors</h3><p>Learn how plumbing and mechanical contractors, including Rinnai PRO contractors, can introduce potential qualifying customers to PHEEP.</p><a href="#video">Explore contractor information</a></article>
+      </div>
+      <p class="small" style="text-align:center;margin-top:20px">Participation and eligibility are subject to current program requirements. Participation does not require purchasing additional products or services.</p>
+    </div>
+  </section>
 
   <section id="about">
     <div class="wrap"><div class="program-points"><h2>What the Pool Control System can do</h2><ul>
