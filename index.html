@@ -194,7 +194,18 @@ dialog.external-notice::backdrop{background:rgba(0,0,0,.55)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 </style>
-<link rel="canonical" href="https://pheep.us/"><meta property="og:title" content="PHEEP | Pool Heating Energy Efficiency Program"><meta property="og:description" content="Pool heating controls, monitoring, reports and alerts. Funded by SoCalGas and administered by CEGY."><meta property="og:type" content="website"></head>
+<link rel="canonical" href="https://pheep.us/"><meta property="og:title" content="PHEEP | Pool Heating Energy Efficiency Program"><meta property="og:description" content="Pool heating controls, monitoring, reports and alerts. Funded by SoCalGas and administered by CEGY."><meta property="og:type" content="website"><style>
+.hero::before{background-image:url('assets/pools.jpg');animation:none}
+.hero-media{position:absolute;inset:0 0 0 42%;width:58%;height:100%;object-fit:cover;z-index:-2}
+.hero-media[hidden]{display:none}
+.audience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.audience-card{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:white;box-shadow:var(--shadow)}
+.audience-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.audience-card div{padding:24px}.audience-card h3{color:var(--navy);margin:0 0 10px}
+.audience-card a{color:#125b70;font-weight:700}
+.video-pending{background:linear-gradient(0deg,rgba(8,43,58,.75),rgba(8,43,58,.45)),url('assets/video-scenes/illuminated-pool.webp') center/cover}
+@media(max-width:800px){.hero-media{inset:0 0 auto;width:100%;height:260px}.audience-grid{grid-template-columns:1fr}}
+</style></head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
 <header>
@@ -207,6 +218,7 @@ dialog.external-notice::backdrop{background:rgba(0,0,0,.55)}
       <a href="#about">Program</a>
       <a href="#benefits">Potential Benefits</a>
       <a href="#how">How It Works</a>
+      <a href="#partners">Industry Partners</a>
       <a href="#qualify">Who Qualifies</a>
       <a href="#video">Video</a>
       <a href="#pool-calculator">Pool Savings Calculator</a>
@@ -217,6 +229,7 @@ dialog.external-notice::backdrop{background:rgba(0,0,0,.55)}
 
 <main id="top">
   <section class="hero">
+    <video class="hero-media" id="heroMedia" muted loop playsinline preload="none" poster="assets/video-scenes/resort-pool.webp" hidden aria-hidden="true"><source data-src="assets/video-scenes/resort-pool-motion.mp4" type="video/mp4"></video>
     <div class="hero-inner">
       <div>
         <div class="eyebrow">Funded by SoCalGas • Administered by CEGY</div>
@@ -279,8 +292,13 @@ dialog.external-notice::backdrop{background:rgba(0,0,0,.55)}
     </div>
   </section>
 
-  <section id="service" class="service-section"><div class="wrap split"><div><div class="eyebrow" style="color:var(--blue)">For pool operators and service providers</div><h2>A clearer view between service visits</h2><p>The connected platform gives pool service companies and onsite providers visibility into pool temperatures, heater operation, and operating trends.</p><ul class="checklist"><li>Investigate frequent heater starts and short cycling</li><li>Identify heaters offline or missing operating data</li><li>Review temperature and runtime history</li><li>Use reports to support maintenance decisions</li></ul></div><figure class="photo-feature"><img src="assets/pools.jpg" alt="Outdoor swimming pool" loading="lazy"><figcaption>Pool operation and heating performance</figcaption></figure></div></section>
-  <section id="how">
+  <section id="service" class="service-section"><div class="wrap split"><div><div class="eyebrow" style="color:var(--blue)">For pool operators and service providers</div><h2>A clearer view between service visits</h2><p>The connected platform gives pool service companies and onsite providers visibility into pool temperatures, heater operation, and operating trends.</p><ul class="checklist"><li>Investigate frequent heater starts and short cycling</li><li>Identify heaters offline or missing operating data</li><li>Review temperature and runtime history</li><li>Use reports to support maintenance decisions</li></ul></div><figure class="photo-feature"><img src="assets/video-scenes/equipment-technician.webp" alt="Illustrative equipment technician" loading="lazy" onerror="this.src='assets/pools.jpg';this.onerror=null"><figcaption>Pool operation and heating performance</figcaption></figure></div></section>
+  <section id="partners" class="light"><div class="wrap"><div class="section-title"><h2>Work with PHEEP</h2><p>Explore ways to refer qualifying commercial pool sites and coordinate with CEGY within approved program requirements.</p></div><div class="audience-grid">
+<article class="audience-card"><img src="assets/video-scenes/pool-technician.webp" alt="Illustrative pool service technician" loading="lazy" onerror="this.src='assets/pools.jpg';this.onerror=null"><div><h3>Pool Service Companies</h3><p>Review pool heating performance between visits and coordinate site referrals with CEGY.</p><a href="#service">Explore pool monitoring</a></div></article>
+<article class="audience-card"><img src="assets/video-scenes/poolside-consultation.webp" alt="Illustrative poolside consultation" loading="lazy" onerror="this.src='assets/pools.jpg';this.onerror=null"><div><h3>Design, Build &amp; Service Pool Companies</h3><p>Identify existing commercial pools that may qualify for pool heating controls.</p><a href="#qualify">Review eligibility</a></div></article>
+<article class="audience-card"><img src="assets/video-scenes/mechanical-room.webp" alt="Illustrative mechanical equipment room" loading="lazy" onerror="this.src='assets/pools.jpg';this.onerror=null"><div><h3>Mechanical Contractors</h3><p>PHEEP may open the door to separate conversations about domestic and recirculating hot water (DHW and RHW). These services are outside PHEEP and are not required for participation.</p><a href="#video">Watch the contractor introduction</a></div></article>
+</div></div></section>
+<section id="how">
     <div class="wrap">
       <div class="section-title">
         <h2>How PHEEP works</h2>
@@ -437,6 +455,9 @@ confirm.addEventListener('click',()=>{
 </script>
 <script>
 (function(){const b=document.getElementById('motionToggle');if(!b)return;let paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function sync(){document.body.classList.toggle('motion-off',paused);b.textContent=paused?'Resume motion':'Pause motion';b.setAttribute('aria-pressed',String(paused));}b.addEventListener('click',()=>{paused=!paused;sync()});sync();})();
+</script>
+<script>
+(function(){const v=document.getElementById('heroMedia'),b=document.getElementById('motionToggle'),m=matchMedia('(prefers-reduced-motion: reduce)');if(!v||!b)return;const s=v.querySelector('source');let loaded=false;function sync(){if(document.body.classList.contains('motion-off')){v.pause();return}if(!loaded){s.src=s.dataset.src;loaded=true;v.load()}v.play().catch(()=>{});}v.addEventListener('playing',()=>{v.hidden=false});v.addEventListener('error',()=>{v.hidden=true});s.addEventListener('error',()=>{v.hidden=true});b.addEventListener('click',sync);m.addEventListener('change',()=>{if(m.matches){if(b.getAttribute('aria-pressed')==='false')b.click();v.pause()}});sync()})();
 </script>
 </body>
 </html>
